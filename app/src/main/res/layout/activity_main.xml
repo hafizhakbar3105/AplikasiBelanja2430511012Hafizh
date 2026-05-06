@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F4F7F9">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- ===== HEADER ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#1E88E5"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:elevation="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🛒 SISTEM KASIR"
+                android:textColor="#FFFFFF"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Al-Hafizh Company"
+                android:textColor="#E3F2FD"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- ===== INPUT SECTION (CARD) ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="16dp"
+            android:background="@android:color/white"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Data Transaksi"
+                android:textColor="#1E88E5"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Nama Pembeli -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Nama Pembeli"
+                android:textSize="12sp"
+                android:textColor="#757575" />
+            <EditText
+                android:id="@+id/etNamaPembeli"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Masukkan nama"
+                android:textSize="15sp"
+                android:inputType="textPersonName"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Nama Produk (Spinner) -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Pilih Produk"
+                android:textSize="12sp"
+                android:textColor="#757575" />
+            <Spinner
+                android:id="@+id/spNamaProduk"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Row for Price and Quantity -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Harga Satuan (Rp)"
+                        android:textSize="12sp"
+                        android:textColor="#757575" />
+                    <EditText
+                        android:id="@+id/etHarga"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="0"
+                        android:textSize="15sp"
+                        android:inputType="number"
+                        android:digits="0123456789." />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Jumlah"
+                        android:textSize="12sp"
+                        android:textColor="#757575" />
+                    <EditText
+                        android:id="@+id/etJumlah"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:hint="0"
+                        android:textSize="15sp"
+                        android:inputType="number" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Kota Tujuan -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kota Tujuan"
+                android:textSize="12sp"
+                android:textColor="#757575" />
+            <Spinner
+                android:id="@+id/spKota"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Status Member -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status Member"
+                android:textSize="12sp"
+                android:textColor="#757575" />
+            <RadioGroup
+                android:id="@+id/rgMember"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp">
+                <RadioButton
+                    android:id="@+id/rbMember"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ya"
+                    android:layout_marginEnd="24dp" />
+                <RadioButton
+                    android:id="@+id/rbNonMember"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tidak"
+                    android:checked="true" />
+            </RadioGroup>
+
+            <!-- Action Buttons -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:weightSum="2">
+                <Button
+                    android:id="@+id/btnHitung"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1.2"
+                    android:text="HITUNG TOTAL"
+                    android:textStyle="bold"
+                    android:backgroundTint="#1E88E5"
+                    android:layout_marginEnd="8dp" />
+                <Button
+                    android:id="@+id/btnReset"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="0.8"
+                    android:text="RESET"
+                    android:textStyle="bold"
+                    android:backgroundTint="#CFD8DC"
+                    android:textColor="#455A64" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ===== OUTPUT SECTION (CARD AT BOTTOM) ===== -->
+        <LinearLayout
+            android:id="@+id/containerOutput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginBottom="24dp"
+            android:background="@android:color/white"
+            android:elevation="3dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#1E88E5"
+                android:padding="12dp"
+                android:text="📄 RINGKASAN PEMBAYARAN"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:gravity="center" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Nama & Produk (Header Struk) -->
+                <TextView
+                    android:id="@+id/tvResNama"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="-"
+                    android:textColor="#1E88E5"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/tvResProduk"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="-"
+                    android:textColor="#757575"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginBottom="16dp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#EEEEEE"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Rincian Keuangan -->
+                <TableLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:stretchColumns="1">
+
+                    <TableRow android:padding="4dp">
+                        <TextView android:text="Harga Satuan" android:textColor="#757575" android:paddingEnd="16dp" />
+                        <TextView android:id="@+id/tvResHarga" android:text="Rp 0" android:gravity="end" android:textColor="#212121" />
+                    </TableRow>
+
+                    <TableRow android:padding="4dp">
+                        <TextView android:text="Jumlah Barang" android:textColor="#757575" android:paddingEnd="16dp" />
+                        <TextView android:id="@+id/tvResJumlah" android:text="0" android:gravity="end" android:textColor="#212121" />
+                    </TableRow>
+
+                    <View android:layout_height="1dp" android:background="#EEEEEE" android:layout_marginVertical="8dp" />
+
+                    <TableRow android:padding="4dp">
+                        <TextView android:text="Subtotal" android:textColor="#757575" android:paddingEnd="16dp" />
+                        <TextView android:id="@+id/tvResSubtotal" android:text="Rp 0" android:gravity="end" android:textColor="#212121" />
+                    </TableRow>
+
+                    <TableRow android:padding="4dp">
+                        <TextView android:text="Diskon Member" android:textColor="#757575" android:paddingEnd="16dp" />
+                        <TextView android:id="@+id/tvResDiskon" android:text="Rp 0" android:gravity="end" android:textColor="#D32F2F" />
+                    </TableRow>
+
+                    <TableRow android:padding="4dp">
+                        <TextView android:text="Biaya Ongkir" android:textColor="#757575" android:paddingEnd="16dp" />
+                        <TextView android:id="@+id/tvResOngkir" android:text="Rp 0" android:gravity="end" android:textColor="#212121" />
+                    </TableRow>
+
+                    <View android:layout_height="2dp" android:background="#1E88E5" android:layout_marginVertical="12dp" />
+
+                    <TableRow>
+                        <TextView android:text="TOTAL BAYAR" android:textStyle="bold" android:textColor="#1E88E5" android:textSize="15sp" />
+                        <TextView android:id="@+id/tvResTotal" android:text="Rp 0" android:gravity="end" android:textStyle="bold" android:textColor="#1E88E5" android:textSize="18sp" />
+                    </TableRow>
+                </TableLayout>
+
+                <!-- Status Promo -->
+                <TextView
+                    android:id="@+id/tvResPromo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:background="#F1F8E9"
+                    android:padding="12dp"
+                    android:text="Tidak ada promo aktif"
+                    android:textColor="#388E3C"
+                    android:textSize="12sp"
+                    android:textStyle="italic"
+                    android:gravity="center" />
+            </LinearLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
